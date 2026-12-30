@@ -164,8 +164,9 @@ static int newElementLua(lua_State* L) {
 	uint8_t mass = luaL_checkinteger(L, 7);
 	bool canCollide = lua_toboolean(L, 8);
 	bool anchored = lua_toboolean(L, 9);
+	bool tiled = lua_toboolean(L, 10);
 
-	const char* script = luaL_checkstring(L, 10);
+	const char* script = luaL_checkstring(L, 11);
 
 	element_call_wrapper = (Element_call_wrapper) {
 		.spritePath = spritePath,
@@ -177,6 +178,7 @@ static int newElementLua(lua_State* L) {
 		.mass = mass,
 		.canCollide = canCollide,
 		.anchored = anchored,
+		.tiled = tiled,
 		.script = script,
 		.called = true
 	};

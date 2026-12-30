@@ -29,6 +29,7 @@ typedef struct {
 	uint8_t mass;
 	bool canCollide;
 	bool anchored;
+	bool tiled;
 	const char* script;
 	bool called;
 }Element_call_wrapper;

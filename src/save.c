@@ -63,4 +63,5 @@ void loadSave(const char* save) {
 	};
 
 	pause = false;
+	cJSON_Delete(json);
 }

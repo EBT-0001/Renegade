@@ -97,12 +97,38 @@ void playAnimations(SDL_Renderer* renderer) {
 				World.entities[i].animations[*World.entities[i].animationPlaying].frames[World.entities[i].animations[*World.entities[i].animationPlaying].frameClock].texDimensions.y
 			};
 
-			SDL_RenderTexture(renderer, World.entities[i].spritesheet, &clip, &renderQuad);
+			if (World.entities[i].tiled) {
+				SDL_RenderTextureTiled(renderer, World.entities[i].spritesheet, &clip, 1.0f, &renderQuad);
+			} else {
+				SDL_RenderTexture(renderer, World.entities[i].spritesheet, &clip, &renderQuad);
+			}
 			if (World.entities[i].animations[*World.entities[i].animationPlaying].frameClock < World.entities[i].animations[*World.entities[i].animationPlaying].frameCount - 1) {
 				World.entities[i].animations[*World.entities[i].animationPlaying].frameClock++;
 			} else {
 				World.entities[i].animations[*World.entities[i].animationPlaying].frameClock = 0;
 			}
 		}
+	}
+	if (!pause) {
+		SDL_FRect renderQuad = {
+			103.0f,
+			36.0f,
+			(*World.entities[0].hp * 30.0f + 2.0f)/2.0f,
+			32.0f
+		};
+		SDL_FRect clip = {
+			0.0f,
+			0.0f,
+			*World.entities[0].hp * 30.0f + 2.0f,
+			64.0f
+		};
+		SDL_RenderTexture(renderer, hp, &clip, &renderQuad);
+		SDL_FRect renderQuad2 = {
+			0.0f,
+			8.0f,
+			1610.0f,
+			87.0f
+		};
+		SDL_RenderTexture(renderer, hp_bar, NULL, &renderQuad2);
 	}
 }

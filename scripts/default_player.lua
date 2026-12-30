@@ -12,8 +12,9 @@ height = getValue(parent, "height");
 hp = getValue(parent, "hp");
 
 if (y > 1080 or y < 0) then
-	setValue(parent, "hp", 0);
+	setValue(parent, "hp", hp - 1);
 end
 if (hp == 0) then
+	--loadMap("../data/maps/death.json");
 	loadSave("../data/saves/save1.json");
 end

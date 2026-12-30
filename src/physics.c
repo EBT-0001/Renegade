@@ -105,45 +105,37 @@ void* physicsUpdate(void* arg) {
 				World.entities[0].transform->position.y + World.entities[0].transform->scale.y > deadZone.position.y
 			) {
 				scrollCamera = false;
-			} else if (fabs(World.entities[0].transform->velocity.x) < 10.0f && fabs(World.entities[0].transform->velocity.y) < 10) {
-				deadZone.scale.x = 116.0f;
-				deadZone.scale.y = 224.0f;
-				deadZone.position.x = (World.entities[0].transform->position.x + World.entities[0].transform->scale.x/2.0f) - deadZone.scale.x/2.0f;
-				deadZone.position.y = (World.entities[0].transform->position.y + World.entities[0].transform->scale.y/2.0f) - deadZone.scale.y/2.0f;
-
-				scrollCamera = false;
 			}
 
 			if (scrollCamera) {
-				deadZone.scale = (Vec) {0.0f, 0.0f};
-				if (
-					fabs((World.entities[0].transform->position.x + World.entities[0].transform->scale.x/2.0f) - (camera.position.x + camera.scale.x/2.0f)) < 10.0f &&
-					fabs((World.entities[0].transform->position.y + World.entities[0].transform->scale.y/2.0f) - (camera.position.y + camera.scale.y/2.0f)) < 10.0f
-				) {
-					camera.position.x = (World.entities[0].transform->position.x + World.entities[0].transform->scale.x/2.0f) - camera.scale.x/2.0f;
-					camera.position.y = (World.entities[0].transform->position.y + World.entities[0].transform->scale.y/2.0f) - camera.scale.y/2.0f;
-
-					adjustRateCalculated = false;
-				} else {
-					if (adjustRateCalculated) {
-						camera.position.x += (World.entities[0].transform->velocity.x + adjustRate.x) * dt;
-						camera.position.y += (World.entities[0].transform->velocity.y + adjustRate.y) * dt;
-
-						if (
-							(adjustRate.x < 0 && camera.position.x + camera.scale.x/2.0f < World.entities[0].transform->position.x + World.entities[0].transform->scale.x/2.0f) ||
-							(adjustRate.x > 0 && camera.position.x + camera.scale.x/2.0f > World.entities[0].transform->position.x + World.entities[0].transform->scale.x/2.0f) ||
-							(adjustRate.y < 0 && camera.position.y + camera.scale.y/2.0f < World.entities[0].transform->position.y + World.entities[0].transform->scale.y/2.0f) ||
-							(adjustRate.y > 0 && camera.position.y + camera.scale.y/2.0f > World.entities[0].transform->position.y + World.entities[0].transform->scale.y/2.0f)
-						) {
-							adjustRateCalculated = false;
-						}
-					} else {
-						adjustRate.x = ((World.entities[0].transform->position.x + World.entities[0].transform->scale.x/2.0f) - (camera.position.x + camera.scale.x/2.0f))/0.75f;
-						adjustRate.y = ((World.entities[0].transform->position.y + World.entities[0].transform->scale.y/2.0f) - (camera.position.y + camera.scale.y/2.0f))/0.75f;
-
-						adjustRateCalculated = true;
-					}
+				if (World.entities[0].transform->position.x > deadZone.position.x + deadZone.scale.x) {
+					deadZone.position.x = World.entities[0].transform->position.x - deadZone.scale.x;
 				}
+				if (World.entities[0].transform->position.x + World.entities[0].transform->scale.x < deadZone.position.x) {
+					deadZone.position.x = World.entities[0].transform->position.x + World.entities[0].transform->scale.x;
+				}
+				if (World.entities[0].transform->position.y > deadZone.position.y + deadZone.scale.y) {
+					deadZone.position.y = World.entities[0].transform->position.y - deadZone.scale.y;
+				}
+				if (World.entities[0].transform->position.y + World.entities[0].transform->scale.y < deadZone.position.y) {
+					deadZone.position.y = World.entities[0].transform->position.y + World.entities[0].transform->scale.y;
+				}
+
+					camera.position.x = (deadZone.position.x + deadZone.scale.x/2.0f) - (camera.scale.x/2.0f);
+					camera.position.y = (deadZone.position.y + deadZone.scale.y/2.0f) - (camera.scale.y/2.0f);
+			}
+
+			if (camera.position.x < scrollStop.position.x) {
+				camera.position.x = scrollStop.position.x;
+			}
+			if (camera.position.x + camera.scale.x > scrollStop.position.x + scrollStop.scale.x) {
+				camera.position.x = scrollStop.position.x + scrollStop.scale.x - camera.scale.x;
+			}
+			if (camera.position.y < scrollStop.position.y) {
+				camera.position.y = scrollStop.position.y;
+			}
+			if (camera.position.y + camera.scale.y > scrollStop.position.y + scrollStop.scale.y) {
+				camera.position.y = scrollStop.position.y + scrollStop.scale.y - camera.scale.y;
 			}
 		}
 	}

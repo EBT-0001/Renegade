@@ -84,7 +84,7 @@ void newEnemy(const char* spritePath, const char* animationPath, float x, float 
 	World.entities[worldIndex].active = true;
 }
 
-void newElement(const char* spritePath, const char* animationPath, float x, float y, float width, float height, uint8_t mass, bool canCollide, bool anchored, const char* script) {
+void newElement(const char* spritePath, const char* animationPath, float x, float y, float width, float height, uint8_t mass, bool canCollide, bool anchored, bool tiled, const char* script) {
 	World.entities[worldIndex].transform = (Transform*) malloc(sizeof(Transform));
 
 	World.entities[worldIndex].transform->position = (Vec) {x, y};
@@ -102,6 +102,8 @@ void newElement(const char* spritePath, const char* animationPath, float x, floa
 
 	*World.entities[worldIndex].canCollide = canCollide;
 	*World.entities[worldIndex].anchored = anchored;
+
+	World.entities[worldIndex].tiled = tiled;
 
 	World.entities[worldIndex].animations = (animation*) malloc(4 * sizeof(animation));
 

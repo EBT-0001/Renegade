@@ -12,6 +12,7 @@
 #include <stdbool.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3_image/SDL_image.h>
 #include <SDL3_mixer/SDL_mixer.h>
 #include <lua.h>
 #include <lauxlib.h>
@@ -30,6 +31,8 @@ SDL_Renderer* renderer = NULL;
 SDL_Texture* background1 = NULL;
 SDL_Texture* background2 = NULL;
 SDL_Texture* background3 = NULL;
+SDL_Texture* hp = NULL;
+SDL_Texture* hp_bar = NULL;
 
 MIX_Mixer* mixer = NULL;
 MIX_Track* bkgroundMusic = NULL;
@@ -87,6 +90,20 @@ bool gameInit() {
 		return false;
 	}
 
+	SDL_Surface* temp = IMG_Load("../assets/spritesheets/hp.png");
+	if (!temp) {
+		printf("error loading health bar: %s\n", SDL_GetError());
+		return false;
+	}
+	hp = SDL_CreateTextureFromSurface(renderer, temp);
+
+	temp = IMG_Load("../assets/spritesheets/hp_bar.png");
+	if (!temp) {
+		printf("error loading health bar: %s\n", SDL_GetError());
+		return false;
+	}
+	hp_bar = SDL_CreateTextureFromSurface(renderer, temp);
+
 	if (!SDL_SetRenderVSync(renderer, 1)) {
 		printf("error enabling VSync: %s\n", SDL_GetError());
 	}
@@ -106,7 +123,7 @@ bool gameInit() {
 	deadZone.position = (Vec) {camera.position.x - (deadZone.scale.x/2.0f), camera.position.y - (deadZone.scale.y/2.0f)};
 
 	scrollStop.position = (Vec) {0.0f, 0.0f};
-	scrollStop.scale = (Vec) {1024.0f, 768.0f};
+	scrollStop.scale = (Vec) {10240.0f, 768.0f};
 
 	L = luaL_newstate();
 	luaL_openlibs(L);
@@ -221,6 +238,7 @@ int main(int argc, char* argv[]) {
 				element_call_wrapper.mass,
 				element_call_wrapper.canCollide,
 				element_call_wrapper.anchored,
+				element_call_wrapper.tiled,
 				element_call_wrapper.script
 			);
 			element_call_wrapper.called = false;

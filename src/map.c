@@ -63,7 +63,7 @@ void loadMap(const char* dataPath) {
 	for (uint8_t i = 1; i < 64; i++) {
 		World.entities[i].active = false;
 	}
-	for (uint8_t i = 0; i < cJSON_GetArraySize(elementData); i += 10) {
+	for (uint8_t i = 0; i < cJSON_GetArraySize(elementData); i += 11) {
 		newElement(
 			cJSON_GetArrayItem(elementData, i)->valuestring,
 			cJSON_GetArrayItem(elementData, i + 1)->valuestring,
@@ -74,7 +74,8 @@ void loadMap(const char* dataPath) {
 			cJSON_GetArrayItem(elementData, i + 6)->valueint,
 			cJSON_GetArrayItem(elementData, i + 7)->valueint,
 			cJSON_GetArrayItem(elementData, i + 8)->valueint,
-			cJSON_GetArrayItem(elementData, i + 9)->valuestring
+			cJSON_GetArrayItem(elementData, i + 9)->valueint,
+			cJSON_GetArrayItem(elementData, i + 10)->valuestring
 		);
 	}
 	for (uint8_t i = 0; i < cJSON_GetArraySize(enemyData); i += 13) {

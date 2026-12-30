@@ -38,6 +38,7 @@ typedef struct {
 	bool* anchored;
 	bool* grounded;
 	bool* canCollide;
+	bool tiled;
 	bool active;
 }entity;
 
@@ -50,6 +51,8 @@ extern MIX_Audio* music;
 extern SDL_Texture* background1;
 extern SDL_Texture* background2;
 extern SDL_Texture* background3;
+extern SDL_Texture* hp;
+extern SDL_Texture* hp_bar;
 
 extern Box camera;
 extern Box deadZone;
@@ -66,5 +69,5 @@ extern lua_State* L;
 
 void initPlayer(const char* spritePath, const char* animationPath, float x, float y, float width, float height, uint8_t power, uint8_t defense, uint8_t mass, uint8_t speed, uint8_t wallCling, const char* script);
 void newEnemy(const char* spritePath, const char* animationPath, float x, float y, float width, float height, uint8_t power, uint8_t defense, uint8_t mass, uint8_t speed, const char* script);
-void newElement(const char* spritePath, const char* animationPath, float x, float y, float width, float height, uint8_t mass, bool canCollide, bool anchored, const char* script);
+void newElement(const char* spritePath, const char* animationPath, float x, float y, float width, float height, uint8_t mass, bool canCollide, bool anchored, bool tiled, const char* script);
 void cleanData();
